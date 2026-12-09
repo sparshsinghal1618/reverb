@@ -1,0 +1,24 @@
+{
+  "name": "@reverb/tailwind-config",
+  "version": "0.0.10",
+  "description": "Shared Tailwind CSS configuration for ReVerb",
+  "type": "module",
+  "main": "./global.css",
+  "exports": {
+    ".": "./global.css",
+    "./theme.css": "./theme.css",
+    "./utilities.css": "./utilities.css",
+    "./runtime.css": "./runtime.css"
+  },
+  "files": [
+    "global.css",
+    "theme.css",
+    "utilities.css",
+    "runtime.css"
+  ],
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "tailwindcss": "^4.1.11",
+    "tw-animate-css": "^1.3.6"
+  }
+}

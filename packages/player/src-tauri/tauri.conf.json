@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ReVerb",
+  "mainBinaryName": "reverb-music-player",
+  "version": "1.58.0",
+  "identifier": "com.reverb.player",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "vite",
+    "beforeBuildCommand": "cd ../.. && pnpm --filter @reverb/player build:frontend"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "ReVerb Music Player",
+        "width": 1280,
+        "height": 720,
+        "maximized": true,
+        "resizable": true,
+        "fullscreen": false,
+        "visible": false,
+        "create": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "category": "Music",
+    "shortDescription": "Music streaming app for your desktop",
+    "longDescription": "ReVerb is a free, open-source music player without ads or tracking. Search for any song or artist, build playlists, and start listening.",
+    "copyright": "Copyright 2025-2026 nukeop and ReVerb contributors",
+    "createUpdaterArtifacts": false,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "depends": [
+          "gstreamer1.0-libav"
+        ]
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      },
+      "rpm": {
+        "depends": [
+          "(gstreamer1-plugin-libav or gstreamer-plugins-libav)"
+        ],
+        "epoch": 0,
+        "files": {},
+        "release": "1"
+      }
+    },
+    "macOS": {
+      "signingIdentity": "-",
+      "dmg": {
+        "appPosition": {
+          "x": 180,
+          "y": 170
+        },
+        "applicationFolderPosition": {
+          "x": 480,
+          "y": 170
+        },
+        "windowSize": {
+          "width": 660,
+          "height": 400
+        }
+      }
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+id: com.reverb.player
+
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node22
+
+command: reverb-music-player
+
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --socket=pulseaudio
+
+build-options:
+  append-path: /run/build/reverb-music-player/.npm-global/bin:/usr/lib/sdk/node22/bin:/usr/lib/sdk/rust-stable/bin
+  env:
+    CARGO_HOME: /run/build/reverb-music-player/cargo
+    XDG_CACHE_HOME: /run/build/reverb-music-player/cache
+    npm_config_nodedir: /usr/lib/sdk/node22
+    npm_config_prefix: /run/build/reverb-music-player/.npm-global
+    npm_config_cache: /run/build/reverb-music-player/npm-cache
+
+modules:
+  - name: reverb-music-player
+    buildsystem: simple
+    sources:
+      - type: git
+        url: https://github.com/nukeop/nuclear.git
+        tag: ${TAG}
+        commit: ${COMMIT}
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-x64/-/exe.linux-x64-${PNPM_VERSION}.tgz
+        sha256: ${PNPM_SHA256_X64}
+        dest: pnpm-exe
+        only-arches: [x86_64]
+      - type: archive
+        url: https://registry.npmjs.org/@pnpm/exe.linux-arm64/-/exe.linux-arm64-${PNPM_VERSION}.tgz
+        sha256: ${PNPM_SHA256_ARM64}
+        dest: pnpm-exe
+        only-arches: [aarch64]
+      - pnpm-sources.json
+      - cargo-sources.json
+    build-commands:
+      - install -Dm755 pnpm-exe/pnpm /run/build/reverb-music-player/.npm-global/bin/pnpm
+
+      - pnpm install --offline --frozen-lockfile --trust-lockfile
+      - pnpm --filter @reverb/player build:frontend
+      - pnpm --filter @reverb/player tauri build --no-bundle
+        -c '{"build":{"beforeBuildCommand":""}}'
+
+      - install -Dm755 packages/player/src-tauri/target/release/reverb-music-player
+        /app/bin/reverb-music-player
+
+      - install -Dm644 packages/player/src-tauri/resources/com.reverb.player.desktop
+        /app/share/applications/com.reverb.player.desktop
+      - install -Dm644 packages/player/src-tauri/resources/com.reverb.player.metainfo.xml
+        /app/share/metainfo/com.reverb.player.metainfo.xml
+
+      - install -Dm644 flatpak/icons/com.reverb.player.svg /app/share/icons/hicolor/scalable/apps/com.reverb.player.svg
+      - install -Dm644 flatpak/icons/512x512.png /app/share/icons/hicolor/512x512/apps/com.reverb.player.png
+      - install -Dm644 flatpak/icons/256x256.png /app/share/icons/hicolor/256x256/apps/com.reverb.player.png
+      - install -Dm644 flatpak/icons/128x128.png /app/share/icons/hicolor/128x128/apps/com.reverb.player.png
+      - install -Dm644 flatpak/icons/64x64.png /app/share/icons/hicolor/64x64/apps/com.reverb.player.png
+      - install -Dm644 flatpak/icons/32x32.png /app/share/icons/hicolor/32x32/apps/com.reverb.player.png
+
+      - install -Dm644 LICENSE /app/share/licenses/com.reverb.player/LICENSE

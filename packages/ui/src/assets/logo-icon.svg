@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="ReVerb">
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+    <path d="M24 34a16 16 0 0 1 0 32" />
+    <path d="M24 22a28 28 0 0 1 0 56" />
+    <path d="M24 10a40 40 0 0 1 0 80" />
+  </g>
+  <circle cx="22" cy="50" r="9" fill="currentColor" />
+</svg>

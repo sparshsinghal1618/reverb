@@ -1,0 +1,83 @@
+{
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**",
+        "build/**"
+      ]
+    },
+    "@reverb/player#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ],
+      "env": [
+        "TAURI_SIGNING_PRIVATE_KEY",
+        "TAURI_SIGNING_PRIVATE_KEY_PASSWORD"
+      ]
+    },
+    "@reverb/tailwind-config#build": {
+      "outputs": []
+    },
+    "build:frontend": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "@reverb/player#dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "test": {
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+    "test:coverage": {
+      "outputs": [
+        "coverage/**"
+      ]
+    },
+    "type-check": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "@reverb/storybook#dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "@reverb/storybook#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "storybook-static/**"
+      ]
+    },
+    "@reverb/website#build": {
+      "dependsOn": ["@reverb/tailwind-config#build"],
+      "outputs": ["dist/**"]
+    },
+    "@reverb/website#dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "@reverb/videos#dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

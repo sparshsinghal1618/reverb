@@ -1,0 +1,93 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ReVerbJamHeader > (Snapshot) renders the connected header 1`] = `
+<div>
+  <div
+    class="border-border flex shrink-0 flex-wrap items-center justify-between gap-x-3 border-b-(length:--border-width)"
+  >
+    <span
+      class="my-3 ml-4 flex shrink-0 flex-row gap-2"
+    >
+      <span
+        class="ml-0.5"
+      >
+        <svg
+          aria-label="ReVerb"
+          class="h-6 w-6"
+          role="img"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="9"
+          >
+            <path
+              d="M24 34a16 16 0 0 1 0 32"
+            />
+            <path
+              d="M24 22a28 28 0 0 1 0 56"
+            />
+            <path
+              d="M24 10a40 40 0 0 1 0 80"
+            />
+          </g>
+          <circle
+            cx="22"
+            cy="50"
+            fill="currentColor"
+            r="9"
+          />
+        </svg>
+      </span>
+      <h1
+        class="text-foreground inline text-base font-black tracking-tight uppercase"
+      >
+        ReVerb
+         
+        <span
+          class="text-primary text-stroke-4 stroke-text-foreground"
+        >
+          <span
+            animate="[object Object]"
+            class="inline-block"
+            transition="[object Object]"
+          >
+            J
+          </span>
+          <span
+            animate="[object Object]"
+            class="inline-block"
+            transition="[object Object]"
+          >
+            a
+          </span>
+          <span
+            animate="[object Object]"
+            class="inline-block"
+            transition="[object Object]"
+          >
+            m
+          </span>
+        </span>
+      </h1>
+    </span>
+    <span
+      class="border-border bg-foreground my-3 mr-4 inline-flex shrink-0 items-center gap-1.5 rounded-full border-(length:--border-width) px-2.5 py-0.5"
+      data-testid="connection-status-badge"
+    >
+      <span
+        class="size-2 rounded-full surface-accent-green"
+        data-testid="connection-status-dot"
+      />
+      <span
+        class="text-background text-xs font-semibold"
+      >
+        Connected
+      </span>
+    </span>
+  </div>
+</div>
+`;
