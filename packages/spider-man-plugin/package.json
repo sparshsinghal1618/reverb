@@ -1,0 +1,32 @@
+{
+  "name": "spider-man-plugin",
+  "version": "0.1.0",
+  "description": "Spider-Man themed dashboard for ReVerb",
+  "author": "sparshsinghal1618",
+  "license": "AGPL-3.0-only",
+  "main": "src/index.ts",
+  "type": "module",
+  "nuclear": {
+    "displayName": "Spider-Man",
+    "category": "dashboard",
+    "icon": {
+      "type": "link",
+      "link": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Spiderman.svg/240px-Spiderman.svg.png"
+    },
+    "permissions": []
+  },
+  "keywords": [
+    "reverb",
+    "plugin",
+    "spider-man",
+    "dashboard"
+  ],
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "dependencies": {
+    "@reverb/plugin-sdk": "^0.0.14"
+  },
+  "packageManager": "pnpm@10.16.1"
+}
