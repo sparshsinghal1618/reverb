@@ -1,14 +1,29 @@
 {
   "name": "spider-man-plugin",
-  "version": "0.1.0",
-  "description": "Spider-Man themed dashboard for ReVerb",
+  "version": "0.00.1",
+  "description": "Spider-Man themed player dashboard for ReVerb",
   "author": "sparshsinghal1618",
   "license": "AGPL-3.0-only",
-  "main": "src/index.ts",
+  "main": "src/index.tsx",
   "type": "module",
+  "reverb": {
+    "displayName": "Spider-Man",
+    "category": "dashboard",
+    "categories": [
+      "dashboard"
+    ],
+    "icon": {
+      "type": "link",
+      "link": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Spiderman.svg/240px-Spiderman.svg.png"
+    },
+    "permissions": []
+  },
   "nuclear": {
     "displayName": "Spider-Man",
     "category": "dashboard",
+    "categories": [
+      "dashboard"
+    ],
     "icon": {
       "type": "link",
       "link": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Spiderman.svg/240px-Spiderman.svg.png"
@@ -17,13 +32,17 @@
   },
   "keywords": [
     "reverb",
+    "nuclear",
     "plugin",
     "spider-man",
-    "dashboard"
+    "dashboard",
+    "glass-ui",
+    "pitch-black"
   ],
   "files": [
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "dependencies": {
     "@reverb/plugin-sdk": "^0.0.14"
