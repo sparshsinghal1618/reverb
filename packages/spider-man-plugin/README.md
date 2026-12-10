@@ -29,8 +29,8 @@ Version `0.00.1`.
 
 1. Download `spider-man-plugin-0.00.1.zip` from the GitHub release.
 2. Extract it so `package.json` sits at the root of the extracted folder.
-3. In ReVerb, open **Settings → Plugins → Installed** and load the extracted
-   folder (or place it under your ReVerb plugins directory and restart).
+3. In ReVerb, open **Settings → Plugins → Installed**, click **Add plugin**,
+   and select the extracted folder. Restart if the sidebar entry does not appear.
 
 Managed installs live in:
 
@@ -47,18 +47,18 @@ Copy this folder to:
 ```
 
 Then add or update the matching entry in
-`%APPDATA%\com.reverb.player\plugins\plugins.json`:
+`%APPDATA%\com.reverb.player\plugins.json` (flat dotted keys, not nested):
 
 ```json
 {
-  "plugins": {
-    "spider-man-plugin": {
-      "id": "spider-man-plugin",
-      "version": "0.00.1",
-      "path": "C:\\Users\\<you>\\AppData\\Roaming\\com.reverb.player\\plugins\\spider-man-plugin\\0.00.1",
-      "installationMethod": "dev",
-      "enabled": true
-    }
+  "plugins.spider-man-plugin": {
+    "id": "spider-man-plugin",
+    "version": "0.00.1",
+    "path": "C:\\Users\\<you>\\AppData\\Roaming\\com.reverb.player\\plugins\\spider-man-plugin\\0.00.1",
+    "installationMethod": "dev",
+    "enabled": true,
+    "installedAt": "2026-12-10T00:00:00.000Z",
+    "lastUpdatedAt": "2026-12-10T00:00:00.000Z"
   }
 }
 ```
